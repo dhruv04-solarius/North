@@ -1,0 +1,13 @@
+import { Router } from "express";
+import { createOrder, listOrders, getOrder, listDownloads, listWishlist, toggleWishlist, checkWishlist } from "../controllers/orders.controller.js";
+import { requireAuth } from "../middleware/auth.middleware.js";
+const router = Router();
+router.use(requireAuth);
+router.post("/",                         createOrder);
+router.get("/",                          listOrders);
+router.get("/downloads",                 listDownloads);
+router.get("/wishlist",                  listWishlist);
+router.post("/wishlist/:productId",      toggleWishlist);
+router.get("/wishlist/check/:productId", checkWishlist);
+router.get("/:id",                       getOrder);
+export default router;
